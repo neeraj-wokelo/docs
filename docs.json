@@ -66,8 +66,8 @@
                   "docs/list-generation/quickstart",
                   "docs/list-generation/use-cases",
                   "docs/list-generation/best-practices",
-                  "untitled-page-2",
-                  "untitled-page-3"
+                  "docs/list-generation/filter-list",
+                  "docs/list-generation/filter-options"
                 ]
               },
               {
@@ -218,8 +218,8 @@
               "api-reference/supporting-apis/company-addition-api",
               "api-reference/supporting-apis/status-api",
               "api-reference/supporting-apis/filter-builder",
-              "untitled-page-4",
-              "untitled-page-5"
+              "api-reference/supporting-apis/filter-list",
+              "api-reference/supporting-apis/filter-options"
             ]
           }
         ]
