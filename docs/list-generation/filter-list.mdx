@@ -5,7 +5,7 @@ description: "Fetch the full list of filters that can be used with the List Gene
 
 ## Overview
 
-The Filters List API returns every filter accepted by the [List Generation API](/api-reference/listgen-api), along with the shape each filter's value should take, a description of what it matches, and — for filters backed by a fixed set of values — a `dropdown_type` you can use to look up the allowed values from the [Filter Options API](/docs/filters-options).
+The Filters List API returns every filter accepted by the [List Generation API](/api-reference/listgen-api), along with the shape each filter's value should take, a description of what it matches, and — for filters backed by a fixed set of values — a `dropdown_type` you can use to look up the allowed values from the [Filter Options API](/api-reference/supporting-apis/filter-options).
 
 Use this endpoint first when building a filter-driven UI or an LLM-based query builder: it tells you which filters exist, how to populate each one, and which filters must be applied together against the same underlying record.
 

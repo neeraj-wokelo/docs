@@ -1,6 +1,6 @@
 ---
 title: "MCP Tools"
-description: "Reference for all synchronous MCP tools — resolve-first tools, company data, news, and Subscription/Enterprise-only alternative signal tools."
+description: "Reference for all synchronous MCP tools — resolve-first tools, company data, news, and alternative signal tools."
 sidebarTitle: "Tools"
 ---
 
@@ -37,7 +37,7 @@ All akta.pro tools are **synchronous**. All tools returns its data immediately, 
 | --- | --- |
 | `generate_company_list` | Build a targeted list of companies using structured filters or a natural language query, with optional per-company data enrichment |
 
-**Additional tools** (require Subscription or Enterprise):
+**Additional tools** (require Starter, Build, Growth or Enterprise plan):
 
 | Tool | Description |
 | --- | --- |
@@ -48,4 +48,6 @@ All akta.pro tools are **synchronous**. All tools returns its data immediately, 
 | `job_posts` | Open roles and hiring signal |
 | `social_posts` | Company social posts |
 
-A call to any of the tools above on a plan that doesn't cover it returns `403`. Subscription/Enterprise `company_data` sections (`funding_detail`, `mna_and_investment`) don't error on lower tiers — they're silently skipped, and the returned Markdown notes what was dropped.
+A call to any of the tools above on a plan that doesn't cover it returns `403`. 
+
+**Plan-gated sections:** `funding_detail` and `mna_and_investment` need a Starter, Build, Growth or Enterprise plan. On pay-as-you-go they're left out of the response. If they're the only sections you request, nothing is returned and the response explains why.
