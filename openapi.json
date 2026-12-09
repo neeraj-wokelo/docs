@@ -1,15 +1,15 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Akta.pro API",
-    "description": "Akta provides APIs for company intelligence and news monitoring:\n\n1. **News** – Enriched news articles with AI summaries, sentiment, event tags, industry classifications, and company mention resolution.\n2. **Company Enrichment** – Structured company data including firmographics, funding, headcount, and financials.\n3. **Company Search** – Free endpoint to resolve company names, domains, or UUIDs.\n4. **Product Reviews** – G2 product reviews with ratings and review content.\n5. **Employee Reviews** – Employee sentiment data with workplace ratings.\n\n**Authentication:** All endpoints require an API key in the `x-api-key` HTTP header.\n",
+    "title": "akta.pro API",
+    "description": "akta provides APIs for company intelligence and news monitoring:\n\n1. **News** – Enriched news articles with AI summaries, sentiment, event tags, industry classifications, and company mention resolution.\n2. **Company Enrichment** – Structured company data including firmographics, funding, headcount, and financials.\n3. **Company Search** – Free endpoint to resolve company names, domains, or UUIDs.\n4. **Product Reviews** – G2 product reviews with ratings and review content.\n5. **Employee Reviews** – Employee sentiment data with workplace ratings.\n\n**Authentication:** All endpoints require an API key in the `x-api-key` HTTP header.\n",
     "version": "1.0.0",
     "contact": {
       "url": "https://akta.pro"
     }
   },
   "externalDocs": {
-    "description": "Official Akta.pro API Documentation",
+    "description": "Official akta.pro API Documentation",
     "url": "https://docs.akta.pro"
   },
   "servers": [
@@ -24,7 +24,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "x-api-key",
-        "description": "API key obtained from your Akta account."
+        "description": "API key obtained from your akta account."
       }
     },
     "schemas": {
@@ -144,7 +144,7 @@
           "company_id": {
             "type": "string",
             "format": "uuid",
-            "description": "Akta UUID for the company."
+            "description": "akta UUID for the company."
           },
           "name": {
             "type": "string",
@@ -166,7 +166,7 @@
         "properties": {
           "uuid": {
             "type": "string",
-            "description": "Unique Akta identifier for the company."
+            "description": "Unique akta identifier for the company."
           },
           "name": {
             "type": "string",
@@ -479,7 +479,7 @@
             "nullable": true
           },
           "company_uuid": {
-            "description": "Akta UUID of the company once it has been added. null until the request is completed.",
+            "description": "akta UUID of the company once it has been added. null until the request is completed.",
             "type": "string",
             "nullable": true
           },
@@ -579,6 +579,66 @@
         "properties": {
           "status": {"type": "string"},
           "message": {"type": "string"}
+        }
+      },
+      "FilterListResponse": {
+        "type": "object",
+        "properties": {
+          "count": {"type": "integer", "description": "Total number of filters returned."},
+          "usage": {"type": "string", "description": "Short guide describing how to use these filters with the Get Filter Options and List Generation APIs, and how same_element_group works."},
+          "filters": {
+            "type": "array",
+            "description": "Array of filter objects. See FilterDefinition below.",
+            "items": {"$ref": "#/components/schemas/FilterDefinition"}
+          }
+        }
+      },
+      "FilterDefinition": {
+        "type": "object",
+        "properties": {
+          "filter": {"type": "string", "description": "The exact key to use inside filters when calling the List Generation API. Matches the field's path in the enrichment document. Example: firmographic.company_type."},
+          "value_shape": {"type": "string", "description": "The type and shape the filter's value must take. Examples: string, list[string], bool, int | list[int], or a range object such as {\"gte\": int, \"lte\": int}."},
+          "description": {"type": "string", "description": "What the filter matches, plus any usage notes — including when to prefer one related filter over another."},
+          "how_to_get_values": {"type": "string", "enum": ["look up with /filters/options/", "supply the value directly"], "description": "Whether the filter's values must be looked up from the Get Filter Options API or supplied directly."},
+          "dropdown_type": {"type": "string", "description": "Present only when how_to_get_values is \"look up with /filters/options/\". Pass this exact value as the dropdown_type in a Get Filter Options request."},
+          "same_element_group": {"type": "string", "description": "Present only on filters over a nested array (offices, funding rounds, partnerships, markets served). Filters sharing the same same_element_group must all match the same array element on a given company."}
+        }
+      },
+      "FilterOptionsRequest": {
+        "type": "object",
+        "properties": {
+          "dropdowns": {
+            "type": "array",
+            "description": "Array of objects, one per filter you want options for. Each object has a single dropdown_type key — a filter field name from the Get Filters List API (e.g. firmographic.company_type).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dropdown_type": {"type": "string", "description": "Filter field name from the Get Filters List API. Example: firmographic.company_type"}
+              },
+              "required": ["dropdown_type"]
+            }
+          }
+        },
+        "required": ["dropdowns"]
+      },
+      "FilterOptionsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "description": "Options keyed by the dropdown_type requested. Each value is an array of option objects for that filter.",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {"type": "string", "description": "The value to pass in filters when calling the List Generation API."},
+                  "label": {"type": "string", "description": "Human-readable label for the value, suitable for displaying in a UI dropdown."}
+                }
+              }
+            }
+          },
+          "credits_consumed": {"type": "number", "format": "float", "description": "Credits consumed by the request. This endpoint is free and always returns 0.00."}
         }
       }
     }
@@ -1447,6 +1507,72 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/v1/filters/list/": {
+      "get": {
+        "description": "Returns every filter accepted by the List Generation API, its value shape, and how to source its values.\nThis is a free endpoint — it does not consume API credits.\n",
+        "operationId": "getFiltersList",
+        "tags": ["List Generation"],
+        "security": [{"xApiKeyAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Filters returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilterListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized — missing or invalid API key."
+          }
+        }
+      }
+    },
+    "/v1/filters/options/": {
+      "post": {
+        "description": "Returns the available options for one or more specific List Generation filter fields.\nThis is a free endpoint — it does not consume API credits.\n",
+        "operationId": "getFilterOptions",
+        "tags": ["List Generation"],
+        "security": [{"xApiKeyAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FilterOptionsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Filter options returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilterOptionsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request — invalid dropdown_type.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized — missing or invalid API key."
           }
         }
       }
