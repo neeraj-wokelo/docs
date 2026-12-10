@@ -78,8 +78,6 @@ akta-pro news detail 12345 12346
 
 ## Alternative signals
 
-Headcount, traffic, hiring, social, and review data. All require **Subscription or Enterprise** — Pay-as-you-go returns `403`.
-
 ```bash
 akta-pro headcount canva.com
 
@@ -89,11 +87,11 @@ akta-pro reviews products canva.com --product-id p_123 -n 50
 
 | Command | Endpoint | Notes |
 | --- | --- | --- |
-| `akta-pro headcount <company>` | `/company/headcount-trends` | Subscription/Enterprise |
-| `akta-pro traffic <company>` | `/company/website-traffic` | Subscription/Enterprise |
-| `akta-pro jobs <company>` | `/company/jobs` | Subscription/Enterprise |
-| `akta-pro posts <company>` | `/company/posts` | Subscription/Enterprise |
-| `akta-pro reviews employees <company>` | `/company/employee-reviews` | Subscription/Enterprise |
+| `akta-pro headcount <company>` | `/company/headcount-trends` | - |
+| `akta-pro traffic <company>` | `/company/website-traffic` | - |
+| `akta-pro jobs <company>` | `/company/jobs` | - |
+| `akta-pro posts <company>` | `/company/posts` | - |
+| `akta-pro reviews employees <company>` | `/company/employee-reviews` | - |
 | `akta-pro reviews products <company>` | `/company/product-reviews` | catalog first, then `--product-id` |
 
 <Note>
