@@ -37,7 +37,7 @@ All akta.pro tools are **synchronous**. All tools returns its data immediately, 
 | --- | --- |
 | `generate_company_list` | Build a targeted list of companies using structured filters or a natural language query, with optional per-company data enrichment |
 
-**Additional tools** (require Starter, Build, Growth or Enterprise plan):
+**Additional tools**:
 
 | Tool | Description |
 | --- | --- |
@@ -47,7 +47,5 @@ All akta.pro tools are **synchronous**. All tools returns its data immediately, 
 | `product_reviews` | Returns Product-level review. Call without a product ID first to list the catalog |
 | `job_posts` | Open roles and hiring signal |
 | `social_posts` | Company social posts |
-
-A call to any of the tools above on a plan that doesn't cover it returns `403`. 
 
 **Plan-gated sections:** `funding_detail` and `mna_and_investment` need a Starter, Build, Growth or Enterprise plan. On pay-as-you-go they're left out of the response. If they're the only sections you request, nothing is returned and the response explains why.
