@@ -550,7 +550,8 @@
           },
           "limit": {
             "type": "integer",
-            "description": "Maximum companies to return. Default: 50, Max: 500"
+            "maximum": 100,
+            "description": "Maximum companies to return. Default: 50, Max: 100"
           },
           "offset": {
             "type": "integer",
@@ -569,7 +570,7 @@
             }
           },
           "count": {"type": "integer", "description": "Number of companies returned."},
-          "total_count": {"type": "integer", "description": "Total matching companies. Capped at 500."},
+          "total_count": {"type": "integer", "description": "Total matching companies. Capped at 1000."},
           "credits_consumed": {"type": "number", "format": "float", "description": "Credits consumed. Returns 0 when no enrichment sections requested."}
         }
       },
