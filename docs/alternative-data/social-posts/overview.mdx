@@ -10,6 +10,22 @@ A company's social output is a live read on its brand and marketing activity: ho
 
 This is a **synchronous GET API**. Pass a company identifier and optional pagination parameters (`limit` and `offset`) and receive the posts immediately. The response also reports the total number of posts available and the credits consumed by the request.
 
+List of fields in the response for each post:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | string | Unique identifier for the post |
+| `content_type` | string | Format of the post (image, document, linkedInVideo, text) |
+| `url` | string | Link to the original post |
+| `posted_date` | string (ISO 8601) | Publish timestamp with timezone |
+| `reposted` | boolean | `true` if the post is a repost of other content |
+| `has_repost` | boolean | `true` if others have reposted the post |
+| `text_content` | string | The post's text body |
+| `post_classification` | string | AI-assigned theme label (e.g. Product & technology, Other) |
+| `author` | object | Author details (may be empty) |
+| `mentions` | array | Entities/accounts mentioned in the post (may be empty) |
+| `engagement_metrics` | object | Engagement counts. Includes: `total_reaction_count` — total reactions across all reaction types; `comments_count` — number of comments on the post |
+
 <Info>
   This API is synchronous. Results are returned directly in the HTTP response. No job submission or polling required.
 </Info>

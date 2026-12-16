@@ -10,6 +10,65 @@ Headcount growth is one of the more reliable proxies for a private company's tra
 
 This is a **synchronous GET API**.  Pass a company identifier and receive the full response immediately. The response also reports the credits consumed by the request.
 
+List of fields in the response:
+
+<table>
+  <colgroup>
+    <col width="197" />
+    <col width="192" />
+    <col width="325" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`uuid`</td>
+      <td>string</td>
+      <td>Company's Akta UUID</td>
+    </tr>
+    <tr>
+      <td>`linkedin_username`</td>
+      <td>string</td>
+      <td>Company's numeric LinkedIn username/identifier</td>
+    </tr>
+    <tr>
+      <td>`linkedin_official_name`</td>
+      <td>string</td>
+      <td>Company name as listed on LinkedIn</td>
+    </tr>
+    <tr>
+      <td>`linkedin_id`</td>
+      <td>string</td>
+      <td>Company's LinkedIn ID</td>
+    </tr>
+    <tr>
+      <td>`total_employees`</td>
+      <td>integer</td>
+      <td>Current total employee count as of `date`</td>
+    </tr>
+    <tr>
+      <td>`date`</td>
+      <td>string (YYYY-MM-DD)</td>
+      <td>Date the headcount snapshot was taken</td>
+    </tr>
+    <tr>
+      <td>`growth_periods`</td>
+      <td>array of objects</td>
+      <td>Headcount growth over trailing lookback windows. Each object: `month_difference` (integer) — length of the lookback window in months; `change_percentage` (number) — percentage change in headcount over that window</td>
+    </tr>
+    <tr>
+      <td>`headcount_monthly`</td>
+      <td>array of objects</td>
+      <td>Month-by-month headcount history. Each object: `employee_count` (integer) — total employee count on that date; `date` (string, YYYY-MM-DD) — snapshot date for that data point</td>
+    </tr>
+  </tbody>
+</table>
+
 <Info>
   This API is synchronous. Results are returned directly in the HTTP response.  No job submission or polling required.
 </Info>

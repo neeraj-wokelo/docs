@@ -10,6 +10,24 @@ Hiring activity is one of the most reliable leading indicators of where a compan
 
 This is a **synchronous GET API.** Pass a company identifier and optional pagination parameters (`limit` and `offset`) and receive the listings immediately. The response also reports the total number of open roles and the credits consumed by the request.
 
+List of fields in the reponse for each job post:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `job_id` | string | Unique identifier for the job listing |
+| `title` | string | Job title |
+| `source` | string | Source platform (e.g. `linkedin`, `indeed`) |
+| `url` | string | Link to the original listing |
+| `date_posted` | string (ISO 8601) | Posting timestamp with timezone |
+| `location` | string | City, region, or country of the role |
+| `description` | string | AI-condensed summary of role responsibilities |
+| `type` | string | Employment type (`FULL_TIME`, `PART_TIME`, `CONTRACT`, `INTERNSHIP`) |
+| `remote` | boolean | `true` if offered as remote |
+| `salary_min_usd` | integer or null | Lower bound of disclosed salary in USD |
+| `salary_max_usd` | integer or null | Upper bound of disclosed salary in USD |
+| `experience_level` | string | Required experience as a range (e.g. `2-5`) |
+| `key_skills` | array of strings | Skills extracted from the job description |
+
 <Info>
   This API is synchronous. Results are returned directly in the HTTP response.  No job submission or polling required.
 </Info>

@@ -10,6 +10,15 @@ The `traffic_sources` breakdown expresses each channel as a share of total traff
 
 This is a **synchronous GET API**. Pass a company identifier and receive the full response immediately. The response also reports the credits consumed by the request.
 
+List of fields in the response:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `uuid` | string | Akta UUID of the company |
+| `engagements` | object | Visitor engagement metrics for the most recent reported month. Includes: `visits` — total estimated visits for the month; `bounce_rate` — share of visits that left after one page (0–1); `page_per_visit` — average pages viewed per visit; `time_on_site` — average time on site per visit, in seconds; `month` — month of the metrics (1–12); `year` — year of the metrics |
+| `estimated_monthly_visits` | object | Historical series of estimated total monthly visits; keys are month-start dates (YYYY-MM-DD), values are integer visit counts |
+| `traffic_sources` | object | Share of traffic by acquisition channel for the most recent month, each a float 0–1. Includes: `direct` — direct navigation (typed URL/bookmark); `search_organic` — unpaid search; `search_paid` — paid search ads; `social_organic` — unpaid social; `social_paid` — paid social ads; `referrals` — links from other websites; `mail` — email links; `display_ads` — display advertising; `affiliate` — affiliate links; `gen_ai` — generative AI tools/chat assistants |
+
 <Info>
   This API is synchronous. Results are returned directly in the HTTP response. No job submission or polling required.
 </Info>

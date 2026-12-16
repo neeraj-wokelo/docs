@@ -11,4 +11,32 @@ The Product Reviews API returns a company's product catalog and detailed reviews
 
 This is a **synchronous GET API** so results are returned directly in the HTTP response.
 
----
+List of fields in the response:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | string | Product identifier (pass in the `products` parameter to fetch reviews) |
+| `product_name` | string | Display name |
+| `main_category` | string | Primary category |
+| `categories` | array of strings | All categories the product belongs to |
+| `description` | string | Product description |
+| `rating` | object | Average rating per review provider, keyed by provider (e.g. `g2`) with float values — only present when `products` is supplied |
+| `star_distribution` | object | Counts of 1–5 star ratings per provider — only present when `products` is supplied |
+| `pros_list` | array | Aggregated pros, each with `text` and `count` — only present when `products` is supplied |
+| `cons_list` | array | Aggregated cons, each with `text` and `count` — only present when `products` is supplied |
+| `pricing` | array | Pricing entries, each with `price`, `package`, and sometimes `price_info` — only present when `products` is supplied |
+| `reviews` | object | Review container, only present when `products` is supplied. Includes: `data` — array of individual review objects (see table below); `total` — total reviews for the product across all providers; `total_by_provider` — review counts keyed by provider |
+
+List of fields in each review:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `review_id` | integer | Unique review identifier |
+| `review_title` | string | Title the reviewer gave |
+| `review_content` | string | Full review text, with the reviewer's answers to standard questions concatenated |
+| `review_question_answers` | array of objects | Question-and-answer pairs. Each object: `question` — the question prompt; `answer` — the reviewer's answer |
+| `review_rating` | float | Rating the reviewer gave |
+| `publish_date` | string (ISO 8601) | Publication date |
+| `reviewer_company_size` | string | Reviewer's company size band |
+| `review_link` | string | Link to the original review on the provider's site |
+| `provider` | string | Review provider identifier (e.g. `g2`) |
