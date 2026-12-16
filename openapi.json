@@ -1160,7 +1160,7 @@
         "tags": ["Company"],
         "operationId": "getHeadcountTrends",
         "summary": "Headcount Trends",
-        "description": "Fetches a company's LinkedIn-sourced headcount data, including total employee count, historical growth trends, and a functional breakdown of the workforce.\n",
+        "description": "Fetches a company's LinkedIn-sourced headcount data, including total employee count, historical growth trends of the workforce.\n",
         "security": [{"xApiKeyAuth": []}],
         "parameters": [
           {
@@ -1188,8 +1188,7 @@
                         "total_employees": {"type": "integer"},
                         "date": {"type": "string"},
                         "growth_periods": {"type": "array", "items": {"type": "string"}},
-                        "headcount_growth": {"type": "array", "items": {"type": "object"}},
-                        "headcount_by_function": {"type": "array", "items": {"type": "object"}}
+                        "headcount_growth": {"type": "array", "items": {"type": "object"}}
                       }
                     },
                     "credits_consumed": {"type": "number", "format": "float"}
@@ -1264,7 +1263,7 @@
         "tags": ["Company"],
         "operationId": "getSocialPosts",
         "summary": "Social Posts",
-        "description": "Fetches social media posts published by a company, including content type, text, publish date, paid/repost flags, an AI classification, and detailed engagement metrics.\n",
+        "description": "Fetches social media posts published by a company, including content type, text, publish date, repost flags, an AI classification, and engagement metrics.\n",
         "security": [{"xApiKeyAuth": []}],
         "parameters": [
           {
