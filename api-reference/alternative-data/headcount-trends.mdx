@@ -83,10 +83,6 @@ Returns a JSON object with the following structure:
   Month-by-month historical headcount series. See **Headcount Monthly Object** below.
 </ResponseField>
 
-<ResponseField name="headcount_by_function" type="array of objects">
-  Current headcount broken down by job function. See **Headcount By Function Object** below.
-</ResponseField>
-
 #### Growth Period Object
 
 <ResponseField name="month_difference" type="integer">
@@ -105,20 +101,6 @@ Returns a JSON object with the following structure:
 
 <ResponseField name="date" type="string">
   Snapshot date for this data point, formatted as `YYYY-MM-DD`.
-</ResponseField>
-
-#### Headcount By Function Object
-
-<ResponseField name="name" type="string">
-  Job function name (e.g. `Engineering`, `Sales`, `Arts and Design`).
-</ResponseField>
-
-<ResponseField name="employee_count" type="integer">
-  Current employee count in this function.
-</ResponseField>
-
-<ResponseField name="growth_periods" type="array of objects">
-  Growth rate for this function over trailing lookback windows. Same shape as the top-level **Growth Period Object**, typically returned for `6` and `12` month windows.
 </ResponseField>
 
 <ResponseExample>
