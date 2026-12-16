@@ -1160,7 +1160,7 @@
         "tags": ["Company"],
         "operationId": "getHeadcountTrends",
         "summary": "Headcount Trends",
-        "description": "Fetches a company's LinkedIn-sourced headcount data, including total employee count, historical growth trends of the workforce.\n",
+        "description": "Fetches a company's LinkedIn-sourced headcount data, including total employee count and historical growth trends of the workforce.\n",
         "security": [{"xApiKeyAuth": []}],
         "parameters": [
           {
