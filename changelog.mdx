@@ -3,6 +3,86 @@ title: "Changelog"
 description: "New features, enhancements, and updates to the akta.pro API."
 ---
 
+<Update label="December 18, 2026" description={"akta.pro plugin on Claude & Grok"}>
+  ## akta.pro is now available as a plugin on Claude and Grok
+
+  Following the ChatGPT launch, akta.pro is now available directly inside Claude and Grok as well. Pull company data, news signals, and alternative data without leaving the conversation.
+
+  [Claude Plugin](https://claude.ai/directory/connectors/akta-pro) · [Grok Plugin](https://cursor.com/marketplace/akta-pro/akta-pro)
+</Update>
+
+<Update label="December 10, 2026" description={"Headcount Trends & Social Posts API"}>
+  ## Response changes to the Headcount Trends and Social Posts APIs
+
+  The Headcount Trends API response no longer includes the functional breakdown of the workforce. The Social Posts API's `engagement_metrics` object has been simplified to two keys: `total_reaction_count` and `comments_count`. Review the updated schemas before upgrading existing integrations.
+
+  [Headcount Trends API Reference](/api-reference/alternative-data/headcount-trends) · [Social Posts API Reference](/api-reference/alternative-data/social-posts)
+</Update>
+
+<Update label="December 3, 2026" description="Alt Signals on Pay-As-You-Go">
+  ## Alternative data signals now available on Pay-As-You-Go
+
+  The alternative data suite — Headcount Trends, Website Traffic, Job Posts, Social Posts, Employee Reviews, and Product Reviews — is now accessible on the Pay-As-You-Go plan, capped at a limit of 3 alternative-data calls per month. Upgrade to a Subscription or Enterprise plan for unrestricted access.
+
+  [View Pricing](/getting-started/pricing)
+</Update>
+
+<Update label="November 18, 2026" description="List Generation API">
+  ## List Generation is now cheaper, supports free-text filters, and returns larger lists
+
+  Credit cost for the List Generation API has been reduced. You can now also add a free-text filter alongside your structured filters, for criteria that don't map to a dedicated field. We also now support lists of up to 1,000 records: on Starter, Build, and Growth plans, `limit + offset` can go up to 1,000.
+
+  [View Overview](/docs/list-generation/overview) · [Filter Builder API Reference](/api-reference/supporting-apis/filter-builder)
+</Update>
+
+<Update label="November 5, 2026" description="New pricing plans">
+  ## New pricing plans, plus 50 free credits for Pay-As-You-Go users
+
+  akta.pro has refreshed its plan lineup — Pay-As-You-Go, Starter, Build, Growth, and Enterprise — with lower per-credit costs at higher tiers. New Pay-As-You-Go users now also receive 50 free credits to get started, no purchase required.
+
+  [View Pricing](/getting-started/pricing)
+</Update>
+
+<Update label="October 15, 2026" description="akta.pro plugin on ChatGPT">
+  ## akta.pro is now live as a ChatGPT plugin
+
+  You can now connect akta.pro directly inside ChatGPT to pull company data, news signals, and alternative data mid-conversation.
+
+  [ChatGPT Plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ab21ae706008191be31398b9349d879?search=akta.pro)
+</Update>
+
+<Update label="October 1, 2026" description="Webhook support">
+  ## Webhooks for Company Addition requests
+
+  You can now configure a webhook endpoint to receive a real-time notification when a Company Addition request completes, instead of polling the Request Status API.
+
+  [Webhook Configuration](/webhook-config) · [Company Addition API Reference](/api-reference/supporting-apis/company-addition-api)
+</Update>
+
+<Update label="September 24, 2026" description="Company Addition API">
+  ## New endpoint: Company Addition API
+
+  Added a new endpoint that lets you submit a company name and website when it doesn't turn up in a Company Search API call, so you can add companies that aren't yet in the akta.pro database.
+
+  [View Overview](/docs/supporting-apis/company-addition) · [API Reference](/api-reference/supporting-apis/company-addition-api)
+</Update>
+
+<Update label="September 15, 2026" description={"Alt Signals: Employee Reviews, Product Reviews & Social Posts"}>
+  ## Employee Reviews, Product Reviews, and Social Posts are live on akta.pro
+
+  Three more alternative data signals are now available. Employee Reviews returns overall and dimension-level ratings; Product Reviews returns a company's product catalog with per-product ratings, star distributions, pros and cons; and Social Posts returns a company's published posts with content type, publish date, repost flags, AI classification, and engagement metrics such as reaction and comment counts.
+
+  [Employee Reviews API Reference](/api-reference/alternative-data/employee-reviews) · [Product Reviews API Reference](/api-reference/alternative-data/product-reviews) · [Social Posts API Reference](/api-reference/alternative-data/social-posts)
+</Update>
+
+<Update label="September 3, 2026" description={"Alt Signals: Headcount Trends, Website Traffic & Job Posts"}>
+  ## Headcount Trends, Website Traffic, and Job Posts are live on akta.pro
+
+  akta.pro's first alternative data signals are now available. Headcount Trends returns a company's current employee count, growth percentages across 1, 3, 6, and 12-month windows, and a month-by-month history. Website Traffic returns engagement metrics, historical monthly visit estimates, and a breakdown of traffic by acquisition source. Job Posts returns live listings with title, location, description, compensation, experience level, and extracted key skills.
+
+  [Headcount Trends API Reference](/api-reference/alternative-data/headcount-trends) · [Website Traffic API Reference](/api-reference/alternative-data/website-traffic) · [Job Posts API Reference](/api-reference/alternative-data/job-posts)
+</Update>
+
 <Update label="August 20, 2026" description="List Generation API">
   ## List Generation API is now available
 
@@ -19,7 +99,7 @@ description: "New features, enhancements, and updates to the akta.pro API."
   [View Overview](/docs/supporting-apis/company-addition) · [API Reference](/api-reference/supporting-apis/company-addition-api)
 </Update>
 
-<Update label="July 23, 2026" description="MCP Server & CLI">
+<Update label="July 23, 2026" description={"MCP Server & CLI"}>
   ## akta.pro is now available as an MCP server and a terminal CLI
 
   You can now connect Claude, ChatGPT, Cursor, VS Code, Claude Code, and other MCP-compatible clients directly to akta.pro at `https://mcp.akta.pro/mcp` to pull company data, news, and alternative signals mid-conversation. For scripts, pipelines, and agents that need the same data outside a chat client, the new `akta-pro-cli` installs with pipx, uv, or pip and authenticates with a single command. Both interfaces call the same underlying REST API and are available to all users.

@@ -181,7 +181,8 @@
               "naics-codes",
               "country-codes",
               "sic-codes",
-              "iab-codes"
+              "iab-codes",
+              "webhook-config"
             ]
           }
         ]

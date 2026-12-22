@@ -1,0 +1,36 @@
+---
+title: "Webhooks"
+description: "Set up a webhook to receive real-time event notifications at your endpoint URL."
+---
+
+## Overview
+
+akta.pro supports webhooks for Company Addition requests. Instead of polling the [Request Status API](/docs/supporting-apis/request-status-api), you can configure a webhook endpoint that receives a notification the moment your requested company is added and available.
+
+Currently, one event is supported:
+
+| Event | Description |
+| --- | --- |
+| `company.company_addition` | Fired when a requested company has been added and is available. |
+
+## Configure a webhook
+
+<Steps>
+  <Step title="Open the Webhooks page">
+    In the akta.pro dashboard, go to **Supporting > Webhooks**, then click **Add webhook**.
+
+    ![Screenshot 2026 12 22 At 3 24 14 PM](/images/Screenshot-2026-12-22-at-3.24.14-PM.png "Screenshot 2026 12 22 At 3 24 14 PM")
+  </Step>
+  <Step title="Set a name and endpoint URL">
+    Give your webhook a descriptive name and enter the endpoint URL that should receive event payloads, then click **Continue**.<br />
+
+    ![Screenshot 2026 12 22 At 3 24 56 PM](/images/Screenshot-2026-12-22-at-3.24.56-PM.png "Screenshot 2026 12 22 At 3 24 56 PM")
+  </Step>
+  <Step title="Select events">
+    Choose which events should trigger this webhook. Select `company.company_addition` (or **Select all**), then click **Create webhook**.<br />
+
+    ![Screenshot 2026 12 22 At 3 25 11 PM](/images/Screenshot-2026-12-22-at-3.25.11-PM.png "Screenshot 2026 12 22 At 3 25 11 PM")
+  </Step>
+</Steps>
+
+Once created, your webhook appears in the table on the Webhooks page, along with its name, endpoint URL, subscribed events, status, and creation date. You can edit the events or endpoint URL for a webhook at any time.
