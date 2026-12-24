@@ -715,7 +715,7 @@
             "in": "query",
             "required": false,
             "schema": {"type": "string", "format": "date"},
-            "description": "Start of the date range, formatted as YYYY-MM-DD. Non-enterprise plans are limited to a 6-month lookback."
+            "description": "Start of the date range, formatted as YYYY-MM-DD. How far back you can search depends on your plan: 6 months on free and pay-as-you-go plans, 1 year on subscription plans, no limit on agent and enterprise plans."
           },
           {
             "name": "end_date",
@@ -739,7 +739,7 @@
             "description": "Number of results to skip before returning records. Use with limit for pagination."
           },
           {
-            "name": "group_articles",
+            "name": "unique_article",
             "in": "query",
             "required": false,
             "schema": {"type": "boolean"},
@@ -771,7 +771,7 @@
             "in": "query",
             "required": false,
             "schema": {"type": "string"},
-            "description": "Filter by news type. Download full list from https://playground.akta.pro/news-tags.csv. Default = all."
+            "description": "Filter by news type code, e.g. CM01. Codes are uppercase and case-sensitive. Download full list from https://playground.akta.pro/news-tags.csv. Default = all."
           },
           {
             "name": "sentiment_list",
