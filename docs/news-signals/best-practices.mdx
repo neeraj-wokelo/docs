@@ -71,7 +71,7 @@ params = {"company": "https://canva.com", "sentiment_list": "positive"}
 The filter parameters work independently and additively which means all active filters must match for an article to be returned:
 
 - `sentiment_list` : filters by the AI-assigned article sentiment (`positive`, `negative`, `neutral`)
-- `type_list` : filters by the event type tag (e.g. `Equity Fund-Raising`, `Layoffs`). [View full list](/news-types) to see all accepted values
+- `type_list` : filters by the event type tag (e.g. `SD01`, `SD02`). [View full list](/news-types) to see all accepted values
 - `news_score_list` : filters by relevance tier (`High`, `Medium`, `Low`). Use `High` for daily monitoring briefings where signal density matters; use `all` for research pulls where recall is more important than precision
 
 Combining them narrows the result set aggressively. For example, `sentiment_list=negative` + `news_score_list=High` returns only high-relevance adverse articles which could be useful for portfolio risk monitoring but may miss lower-profile negative signals if used for comprehensive diligence:
@@ -92,10 +92,6 @@ params = {
     "start_date":     "2024-01-01"
 }
 ```
-
-**Set** `start_date `**explicitly. The default lookback is capped at 6 months**
-
-Without a `start_date`, the API defaults to 6 months ago for non-enterprise plans. For research and historical analysis on enterprise plans, always set the date range explicitly so the window is predictable and reproducible.
 
 **Combine `company` and `industry` to scope multi-sector companies**
 
