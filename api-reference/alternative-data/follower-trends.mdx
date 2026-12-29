@@ -1,0 +1,142 @@
+---
+title: "Follower Trends API"
+description: "Fetches a company's LinkedIn follower count, historical monthly follower totals, and growth rate over time."
+api: "GET /v1/company/follower-trends"
+---
+
+## Overview
+
+The Follower Trends API returns a company's LinkedIn follower base and how it has changed over time, including the current total follower count, percentage growth over trailing windows (e.g. month-over-month), and a historical series of monthly follower counts. Results are returned in the API response.
+
+## Endpoint Details
+
+- **Method:** GET
+- **Endpoint:** `/api/v1/company/follower-trends`
+
+## Authentication requirements
+
+- Include a valid API key in the `x-api-key` request header.
+
+## Request
+
+### Request Parameters
+
+## URL Parameters
+
+<ParamField query="company" type="string" required>
+  Company website (e.g. `canva.com`) or a company UUID (e.g. `00000l1`). The UUID can be obtained from the Company Search API.
+</ParamField>
+
+#### Example Request
+
+```bash
+curl -G "https://api.akta.pro/api/v1/company/follower-trends/" \
+  --data-urlencode "company=00000l1" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+## Response
+
+#### Successful Response Fields
+
+Returns a JSON object with the following structure:
+
+<ResponseField name="data" type="object">
+  Container object holding the company's follower trends data. See **Follower Trends Object Fields** below.
+</ResponseField>
+
+<ResponseField name="credits_consumed" type="float">
+  Credits consumed by the request.
+</ResponseField>
+
+#### Follower Trends Object Fields
+
+<ResponseField name="uuid" type="string">
+  Akta UUID of the company.
+</ResponseField>
+
+<ResponseField name="linkedin_username" type="string">
+  The company's LinkedIn handle.
+</ResponseField>
+
+<ResponseField name="linkedin_official_name" type="string">
+  The company's display name on LinkedIn.
+</ResponseField>
+
+<ResponseField name="linkedin_id" type="string">
+  The company's numeric LinkedIn page ID.
+</ResponseField>
+
+<ResponseField name="total_followers" type="integer">
+  Total LinkedIn followers as of the reported date.
+</ResponseField>
+
+<ResponseField name="growth_periods" type="array">
+  Follower growth over trailing windows. Each entry is a **Growth Period Object**, described below.
+</ResponseField>
+
+<ResponseField name="followers_monthly" type="array">
+  Historical series of monthly follower counts. Each entry is a **Followers Monthly Object**, described below.
+</ResponseField>
+
+<ResponseField name="date" type="string">
+  Date of the most recent data snapshot, formatted as `YYYY-MM-DD`.
+</ResponseField>
+
+#### Growth Period Object
+
+<ResponseField name="month_difference" type="integer">
+  Length of the trailing window, in months (e.g. `1` for month-over-month growth).
+</ResponseField>
+
+<ResponseField name="change_percentage" type="float">
+  Percentage change in total followers over the window.
+</ResponseField>
+
+#### Followers Monthly Object
+
+<ResponseField name="follower_count" type="integer">
+  Total follower count on the given date.
+</ResponseField>
+
+<ResponseField name="date" type="string">
+  Date of the monthly snapshot, formatted as `YYYY-MM-DD`.
+</ResponseField>
+
+<ResponseExample>
+
+```json 200 expandable wrap
+{
+  "data": {
+    "uuid": "00000l1",
+    "linkedin_username": "canva",
+    "linkedin_official_name": "Canva",
+    "linkedin_id": "2850862",
+    "total_followers": 2927529,
+    "growth_periods": [
+      {
+        "month_difference": 1,
+        "change_percentage": 0.49
+      }
+    ],
+    "followers_monthly": [
+      {
+        "follower_count": 2878775,
+        "date": "2026-10-29"
+      },
+      {
+        "follower_count": 2913292,
+        "date": "2026-11-30"
+      },
+      {
+        "follower_count": 2927529,
+        "date": "2026-12-26"
+      }
+    ],
+    "date": "2026-12-26"
+  },
+  "credits_consumed": 1
+}
+```
+
+</ResponseExample>

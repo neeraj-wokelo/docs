@@ -1,0 +1,143 @@
+---
+title: "Follower Trends API Use cases"
+description: "Growth snapshots, historical trend charting, and competitive benchmarking."
+sidebarTitle: "Use cases"
+---
+
+### Growth snapshot
+
+Fetch a company's current follower total and its most recent growth rate, useful for a quick read on audience momentum.
+
+<CodeGroup>
+
+```bash cURL
+curl -G "https://api.akta.pro/api/v1/company/follower-trends/" \
+  --data-urlencode "company=https://canva.com" \
+  -H "x-api-key: your api key"
+```
+
+```python Python
+import requests
+
+url = "https://api.akta.pro/api/v1/company/follower-trends"
+
+payload = {}
+headers = {
+  'x-api-key': 'your api key'
+}
+params = {"company": "https://canva.com"}
+
+response = requests.request("GET", url, headers=headers, params=params, data=payload)
+
+print(response.text)
+```
+
+</CodeGroup>
+
+**Sample response:**
+
+```json expandable
+{
+  "data": {
+    "uuid": "00000l1-canva",
+    "linkedin_username": "canva",
+    "linkedin_official_name": "Canva",
+    "linkedin_id": "2850862",
+    "total_followers": 2927529,
+    "growth_periods": [
+      {
+        "month_difference": 1,
+        "change_percentage": 0.49
+      }
+    ],
+    "followers_monthly": [
+      {
+        "follower_count": 2878775,
+        "date": "2026-10-29"
+      },
+      {
+        "follower_count": 2913292,
+        "date": "2026-11-30"
+      },
+      {
+        "follower_count": 2927529,
+        "date": "2026-12-26"
+      }
+    ],
+    "date": "2026-12-26"
+  },
+  "credits_consumed": 1
+}
+```
+
+### Trend analysis over time
+
+Extract the `followers_monthly` series to chart follower growth or decline, and compute month-over-month change yourself alongside the API's own `growth_periods`.
+
+```python
+import requests
+
+HEADERS = {"x-api-key": "<YOUR_API_KEY>"}
+
+response = requests.get(
+    "https://api.akta.pro/api/v1/company/follower-trends",
+    headers=HEADERS,
+    params={"company": "canva.com"}
+)
+
+monthly = response.json()["data"]["followers_monthly"]
+
+# Sort by date to be safe, even though the API returns it in order
+series = sorted(monthly, key=lambda row: row["date"])
+
+print(f"{'Month':<12} {'Followers':<15} {'MoM Change'}")
+print("-" * 40)
+prev_count = None
+for row in series:
+    date, count = row["date"], row["follower_count"]
+    if prev_count is not None:
+        change = (count - prev_count) / prev_count * 100
+        change_str = f"{change:+.1f}%"
+    else:
+        change_str = "—"
+    print(f"{date:<12} {count:<15,} {change_str}")
+    prev_count = count
+```
+
+### Competitive benchmark across multiple companies
+
+Fetch follower totals and growth rates for a set of companies and compare side by side which could be useful for share-of-audience and category momentum analysis.
+
+```python
+import requests
+
+HEADERS   = {"x-api-key": "<YOUR_API_KEY>"}
+COMPANIES = ["canva.com", "figma.com", "notion.so", "miro.com"]
+
+def get_followers(company):
+    r = requests.get(
+        "https://api.akta.pro/api/v1/company/follower-trends",
+        headers=HEADERS,
+        params={"company": company}
+    )
+    data = r.json()["data"]
+    growth = data["growth_periods"][0]["change_percentage"] if data["growth_periods"] else None
+    return {
+        "company":          company,
+        "total_followers":  data["total_followers"],
+        "growth_pct":       growth
+    }
+
+results = [get_followers(c) for c in COMPANIES]
+results.sort(key=lambda x: x["total_followers"], reverse=True)
+
+print(f"{'Company':<15} {'Followers':<15} {'Growth'}")
+print("-" * 45)
+for r in results:
+    growth_str = f"{r['growth_pct']:+.1f}%" if r["growth_pct"] is not None else "—"
+    print(
+        f"{r['company']:<15} "
+        f"{r['total_followers']:<15,} "
+        f"{growth_str}"
+    )
+```

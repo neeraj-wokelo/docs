@@ -106,6 +106,14 @@
                     ]
                   },
                   {
+                    "group": "Follower Trends",
+                    "pages": [
+                      "docs/alternative-data/follower-trends/overview",
+                      "docs/alternative-data/follower-trends/quick-start",
+                      "docs/alternative-data/follower-trends/use-cases"
+                    ]
+                  },
+                  {
                     "group": "Employee Reviews",
                     "pages": [
                       "docs/alternative-data/employee-reviews/overview",
@@ -206,6 +214,7 @@
               "api-reference/alternative-data/website-traffic",
               "api-reference/alternative-data/job-posts",
               "api-reference/alternative-data/social-posts",
+              "api-reference/alternative-data/follower-trends",
               "api-reference/alternative-data/employee-reviews",
               "api-reference/alternative-data/product-reviews"
             ]

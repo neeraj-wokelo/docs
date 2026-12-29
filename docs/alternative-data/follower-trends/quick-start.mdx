@@ -1,0 +1,81 @@
+---
+title: "Follower Trends API Quickstart"
+description: "Make your first Follower Trends call and read total followers and growth rates."
+sidebarTitle: "Quickstart"
+---
+
+## Authentication
+
+All requests must include an **API key** in the `x-api-key` HTTP header.
+
+```text
+x-api-key: <YOUR_API_KEY>
+```
+
+<Warning>
+  Never expose your API key in client-side code, browser requests, or public repositories. A missing or invalid key returns `401 Unauthorized`.
+</Warning>
+
+## Execute your first request
+
+<CodeGroup>
+
+```bash cURL
+curl -G "https://api.akta.pro/api/v1/company/follower-trends/" \
+  --data-urlencode "company=00000l1" \
+  -H "x-api-key: <YOUR_API_KEY>"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.akta.pro/api/v1/company/follower-trends",
+    headers={"x-api-key": "<YOUR_API_KEY>"},
+    params={"company": "00000l1"}
+)
+data = response.json()
+trends = data["data"]
+
+total_followers = trends["total_followers"]
+latest_growth = trends["growth_periods"][0]["change_percentage"]
+print(f"Total followers: {total_followers:,}  |  Growth: {latest_growth:+.2f}%")
+```
+
+</CodeGroup>
+
+**Sample Response**
+
+```python expandable
+{
+  "data": {
+    "uuid": "00000l1",
+    "linkedin_username": "canva",
+    "linkedin_official_name": "Canva",
+    "linkedin_id": "2850862",
+    "total_followers": 2927529,
+    "growth_periods": [
+      {
+        "month_difference": 1,
+        "change_percentage": 0.49
+      }
+    ],
+    "followers_monthly": [
+      {
+        "follower_count": 2878775,
+        "date": "2026-10-29"
+      },
+      {
+        "follower_count": 2913292,
+        "date": "2026-11-30"
+      },
+      {
+        "follower_count": 2927529,
+        "date": "2026-12-26"
+      }
+    ],
+    "date": "2026-12-26"
+  },
+  "credits_consumed": 1
+}
+```

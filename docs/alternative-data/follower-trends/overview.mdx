@@ -1,0 +1,28 @@
+---
+title: "Follower Trends API Overview"
+description: "LinkedIn follower signals — total follower count, growth rate over trailing windows, and a historical series of monthly follower counts."
+sidebarTitle: "Overview"
+---
+
+The Follower Trends API returns LinkedIn follower signals for any company. A single request returns the company's current total follower count, its growth rate over trailing windows (such as month-over-month), and a historical series of monthly follower counts.
+
+The `growth_periods` array expresses follower growth as a percentage change over a given window, so callers can see at a glance whether a company's audience is growing, flat, or shrinking, and how that compares to other growth signals such as headcount or website traffic. The `followers_monthly` series lets you chart that growth over a longer horizon or compute your own trailing windows.
+
+This is a **synchronous GET API**. Pass a company identifier and receive the full response immediately. The response also reports the credits consumed by the request.
+
+List of fields in the response:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `uuid` | string | Akta UUID of the company |
+| `linkedin_username` | string | The company's LinkedIn handle |
+| `linkedin_official_name` | string | The company's display name on LinkedIn |
+| `linkedin_id` | string | The company's numeric LinkedIn page ID |
+| `total_followers` | integer | Total LinkedIn followers as of the reported date |
+| `growth_periods` | array of objects | Follower growth over trailing windows. Each entry includes: `month_difference` — length of the window, in months; `change_percentage` — percentage change in followers over that window |
+| `followers_monthly` | array of objects | Historical series of monthly follower snapshots. Each entry includes: `follower_count` — total followers on that date; `date` — the snapshot date (YYYY-MM-DD) |
+| `date` | string | Date of the most recent data snapshot (YYYY-MM-DD) |
+
+<Info>
+  This API is synchronous. Results are returned directly in the HTTP response. No job submission or polling required.
+</Info>
