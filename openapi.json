@@ -352,6 +352,24 @@
           "provider": {"type": "string", "description": "Review provider identifier."}
         }
       },
+      "JobPost": {
+        "type": "object",
+        "properties": {
+          "job_id": {"type": "string", "description": "Unique identifier for the job listing."},
+          "company_uuid": {"type": "string", "description": "Akta UUID of the company the listing belongs to."},
+          "title": {"type": "string", "description": "Job title."},
+          "source": {"type": "string", "enum": ["linkedin", "indeed"], "description": "Source platform of the listing."},
+          "url": {"type": "string", "format": "uri", "description": "Link to the original listing on the source platform."},
+          "date_posted": {"type": "string", "description": "Timestamp the listing was posted, in ISO 8601 format with timezone."},
+          "location": {"type": "string", "description": "Location of the role. May be a city, region, or country."},
+          "description": {"type": "string", "description": "Full job description of the job posted."},
+          "type": {"type": "string", "enum": ["FULL_TIME", "PART_TIME", "CONTRACTOR", "INTERN", "VOLUNTEER", ""], "description": "Employment type. Empty when the listing does not state one."},
+          "remote": {"type": "boolean", "description": "True if the role is offered as remote."},
+          "salary_min_usd": {"type": "number", "nullable": true, "description": "Lower bound of the disclosed salary range, normalized to USD. Null when not disclosed."},
+          "salary_max_usd": {"type": "number", "nullable": true, "description": "Upper bound of the disclosed salary range, normalized to USD. Null when not disclosed."},
+          "experience_level": {"type": "string", "enum": ["0-2", "2-5", "5-10", "10+", ""], "description": "Required years of experience, expressed as a range. Empty when the listing does not state one."}
+        }
+      },
       "CompanyAdditionRequest": {
         "required": ["company_name", "website"],
         "type": "object",
@@ -1275,7 +1293,7 @@
         "tags": ["Company"],
         "operationId": "getJobPosts",
         "summary": "Job Posts",
-        "description": "Fetches live LinkedIn and Indeed job listings for a company, including title, location, description, compensation, experience level, and extracted key skills.\n",
+        "description": "Fetches live LinkedIn and Indeed job listings for a company, including title, location, description, compensation, and experience level.\n",
         "security": [{"xApiKeyAuth": []}],
         "parameters": [
           {
@@ -1309,7 +1327,7 @@
                   "type": "object",
                   "properties": {
                     "status": {"type": "string"},
-                    "data": {"type": "array", "items": {"type": "object"}},
+                    "data": {"type": "array", "items": {"$ref": "#/components/schemas/JobPost"}},
                     "count": {"type": "integer"},
                     "limit": {"type": "integer"},
                     "offset": {"type": "integer"},
