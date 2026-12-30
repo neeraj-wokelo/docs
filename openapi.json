@@ -1203,6 +1203,73 @@
         }
       }
     },
+    "/v1/company/follower-trends": {
+      "get": {
+        "tags": ["Company"],
+        "operationId": "getFollowerTrends",
+        "summary": "Follower Trends",
+        "description": "Fetches a company's LinkedIn follower data, including total follower count, percentage growth over trailing windows, and a historical series of monthly follower counts.\n",
+        "security": [{"xApiKeyAuth": []}],
+        "parameters": [
+          {
+            "name": "company",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string"},
+            "description": "Company website (e.g. 'canva.com') or a company UUID. The UUID can be obtained from the Company Search API."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Follower trends data returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "uuid": {"type": "string"},
+                        "linkedin_username": {"type": "string"},
+                        "linkedin_official_name": {"type": "string"},
+                        "linkedin_id": {"type": "string"},
+                        "total_followers": {"type": "integer"},
+                        "growth_periods": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "month_difference": {"type": "integer"},
+                              "change_percentage": {"type": "number"}
+                            }
+                          }
+                        },
+                        "followers_monthly": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "follower_count": {"type": "integer"},
+                              "date": {"type": "string"}
+                            }
+                          }
+                        },
+                        "date": {"type": "string"}
+                      }
+                    },
+                    "credits_consumed": {"type": "number", "format": "float"}
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized — missing or invalid API key."
+          }
+        }
+      }
+    },
     "/v1/company/jobs": {
       "get": {
         "tags": ["Company"],
